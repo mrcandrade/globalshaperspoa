@@ -43,7 +43,9 @@
   }).join("");
 
   var destinoMembro = logado ? root + "area/index.html" : root + "login.html";
-  links += '<a class="so-mobile" href="' + destinoMembro + '">Área do membro</a>';
+  links += emArea
+    ? '<a class="so-mobile js-sair" href="#">Sair da área do membro</a>'
+    : '<a class="so-mobile" href="' + destinoMembro + '">Área do membro</a>';
 
   var botao = emArea
     ? '<button type="button" class="btn btn-contorno btn-membro js-sair">Sair</button>'
@@ -59,7 +61,7 @@
     '<nav class="nav-principal" id="nav-principal" aria-label="Navegação principal">' + links + "</nav>" +
     botao +
     '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">' +
-    '<svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+    '<span class="nav-toggle-linhas" aria-hidden="true"><span></span><span></span><span></span></span>' +
     "</button>" +
     "</div></header>";
 
@@ -69,7 +71,7 @@
   if (emArea) {
     var SUBNAV = [
       ["painel", "Painel", "index.html"],
-      ["forum", "Fórum Econômico Mundial", "forum.html"],
+      ["forum", '<span class="so-largo">Fórum Econômico Mundial</span><span class="so-estreito">Fórum</span>', "forum.html"],
       ["recursos", "Recursos", "recursos.html"],
       ["calendario", "Calendário", "calendario.html"]
     ];

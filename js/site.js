@@ -11,15 +11,40 @@
      Para trocar, veja as instruções no README.md.               */
   var CODIGO_HASH = "5216b1ecf30f1c08fa3fd970addb93f3ca70d767ae92354e875481827d0b45a3";
 
-  /* ---------- Menu móvel ---------- */
+  /* ---------- Menu móvel ----------
+     Abre/fecha pelo botão; fecha ao escolher um link, ao tocar
+     fora do menu, ao apertar Esc ou ao voltar para a tela larga. */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("nav-principal");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var aberto = nav.classList.toggle("aberto");
+    var telaLarga = window.matchMedia("(min-width: 1101px)");
+
+    var definirMenu = function (aberto) {
+      nav.classList.toggle("aberto", aberto);
+      document.body.classList.toggle("menu-aberto", aberto);
       toggle.setAttribute("aria-expanded", aberto ? "true" : "false");
       toggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    };
+
+    toggle.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      definirMenu(!nav.classList.contains("aberto"));
     });
+    nav.addEventListener("click", function (ev) {
+      if (ev.target.closest("a")) definirMenu(false);
+    });
+    document.addEventListener("click", function (ev) {
+      if (nav.classList.contains("aberto") && !nav.contains(ev.target)) definirMenu(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && nav.classList.contains("aberto")) {
+        definirMenu(false);
+        toggle.focus();
+      }
+    });
+    var aoMudarTela = function () { if (telaLarga.matches) definirMenu(false); };
+    if (telaLarga.addEventListener) telaLarga.addEventListener("change", aoMudarTela);
+    else if (telaLarga.addListener) telaLarga.addListener(aoMudarTela);
   }
 
   /* ---------- Revelação ao rolar ---------- */
