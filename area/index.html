@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do membro — Global Shapers Porto Alegre</title>
+  <meta name="robots" content="noindex">
+  <script>try{if(sessionStorage.getItem("gspoa-membro")!=="1")location.replace("../login.html")}catch(e){location.replace("../login.html")}</script>
+  <link rel="icon" href="../assets/logo.jpg">
+  <meta name="theme-color" content="#10559D">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/agenda.js" defer></script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body data-page="painel" data-root="../" data-area="true">
+
+  <main>
+
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Área do membro</span>
+        <h1>Bem-vindo, shaper.</h1>
+        <p class="lead">Tudo o que você precisa para o ciclo 2026/2027: informações do Fórum, recursos do hub e o calendário de encontros.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- EDITAR: use este quadro para avisos da curadoria -->
+        <div class="aviso-box reveal" style="margin-bottom: clamp(2.5rem, 4vw, 3.5rem);">
+          <p><strong>Aviso da curadoria.</strong> Local e horário de cada encontro são confirmados no grupo do hub. As datas de 2027 abaixo são a previsão do ciclo e podem mudar.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <a class="card card-link reveal" href="forum.html">
+            <span class="tag">Rede global</span>
+            <h3>Fórum Econômico Mundial</h3>
+            <p>TopLink, encontros da comunidade e como representar o hub nos espaços do Fórum.</p>
+          </a>
+          <a class="card card-link reveal" href="recursos.html">
+            <span class="tag">Hub</span>
+            <h3>Recursos internos</h3>
+            <p>Documentos do hub, identidade visual, boas práticas e oportunidades para shapers.</p>
+          </a>
+          <a class="card card-link reveal" href="calendario.html">
+            <span class="tag">Agenda</span>
+            <h3>Calendário de encontros</h3>
+            <p>Plenárias do ciclo, eventos da comunidade e datas importantes — tudo em um lugar.</p>
+          </a>
+        </div>
+
+        <div class="section-head reveal" style="margin-top: clamp(3.5rem, 6vw, 5rem);">
+          <span class="eyebrow">Próximos encontros</span>
+          <h2>Não perca as datas.</h2>
+        </div>
+        <div class="reveal">
+          <!-- Preenchido automaticamente a partir de js/agenda.js -->
+          <div id="agenda-proximos"></div>
+          <p class="nota" style="margin-top: 1.2rem;"><a href="calendario.html">Ver o calendário completo →</a></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

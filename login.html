@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do membro — Global Shapers Porto Alegre</title>
+  <meta name="description" content="Acesso restrito para shapers ativos do hub de Porto Alegre.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo.jpg">
+  <meta name="theme-color" content="#10559D">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="login" data-root="">
+
+  <main>
+    <div class="login-fundo">
+      <div class="login-card">
+        <img src="assets/logo.jpg" alt="Logo do Global Shapers Community Porto Alegre">
+        <h1>Área do membro</h1>
+        <p>Espaço restrito aos shapers ativos do hub: informações do Fórum, recursos internos e o calendário de encontros.</p>
+        <form id="form-login">
+          <div class="campo">
+            <label for="codigo-acesso">Código de acesso do ciclo</label>
+            <input type="password" id="codigo-acesso" name="codigo" required autocomplete="current-password" autofocus>
+          </div>
+          <div class="form-erro" id="login-erro" role="alert"></div>
+          <button type="submit" class="btn btn-azul btn-bloco">Entrar</button>
+          <p class="nota" style="margin: 0;">Não tem o código? Ele é compartilhado pela curadoria com os membros ativos do ciclo.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
